@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--text);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+:root {
+  --err: #b00020;
+  --bg: #faf8f4; --surface: #f2eee6; --text: #1a1814; --muted: #5c564c;
+  --line: #ddd6c8; --accent: #b4451f; --accent-ink: #fff; --focus: #1a56db;
+}
+[data-theme="dark"] {
+  --err: #ff9e94;
+  --bg: #14120f; --surface: #1d1a16; --text: #f1ece3; --muted: #b3ab9d;
+  --line: #33302a; --accent: #f08a5d; --accent-ink: #14120f; --focus: #8ab4ff;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { background: var(--bg); color: var(--text); overflow-x: hidden; line-height: 1.65; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  body.lock { overflow: hidden; }
+  h1, h2, h3 { font-family: var(--font-serif); font-weight: 600; line-height: 1.1; letter-spacing: -0.02em; }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+  section { scroll-margin-top: 3.5rem; }
+  dialog::backdrop { background: rgba(10, 8, 5, 0.65); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+/* UI polish */
+.bg-fx { position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(40rem 30rem at 85% -5%, color-mix(in srgb, var(--accent) 20%, transparent), transparent 70%),
+    radial-gradient(36rem 28rem at -10% 35%, color-mix(in srgb, var(--focus) 11%, transparent), transparent 70%); }
+.bg-fx::after { content: ""; position: absolute; inset: 0;
+  background-image: radial-gradient(color-mix(in srgb, var(--text) 13%, transparent) 1px, transparent 1px);
+  background-size: 26px 26px; mask-image: linear-gradient(#000, transparent 75%); }
+.glass { background: color-mix(in srgb, var(--surface) 72%, transparent); border: 1px solid var(--line); border-radius: 1.25rem; backdrop-filter: blur(8px); }
+.gradient-text { background: linear-gradient(100deg, var(--accent), color-mix(in srgb, var(--accent) 45%, #f5b301)); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: .08em; }
+.spot { position: relative; }
+.spot::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s;
+  background: radial-gradient(18rem circle at var(--x, 50%) var(--y, 50%), color-mix(in srgb, var(--accent) 16%, transparent), transparent 70%); }
+.spot:hover::after { opacity: 1; }
+::selection { background: var(--accent); color: var(--accent-ink); }
