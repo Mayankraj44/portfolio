@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion'
 import { Section, btn, btnPrimary } from './ui'
 import { RESUME_URL } from '../data'
+import Terminal from './Terminal'
 
 const item = { hidden: { opacity: 0, y: 20 }, show: { opacity: 1, y: 0, transition: { duration: 0.6 } } }
 
@@ -30,20 +31,7 @@ export default function Hero() {
           <li className="glass rounded-full! px-3 py-1">Open to senior roles</li>
         </motion.ul>
       </motion.div>
-      <motion.div aria-hidden="true" initial={{ opacity: 0, y: 30, rotate: 0 }} animate={{ opacity: 1, y: 0, rotate: 2 }} transition={{ duration: 0.8, delay: 0.3 }}
-        className="glass hidden overflow-hidden shadow-2xl min-[900px]:block">
-        <div className="flex gap-1.5 border-b border-line px-4 py-3">
-          {['bg-red-400', 'bg-amber-400', 'bg-emerald-400'].map((c) => <span key={c} className={`size-2.5 rounded-full ${c}`} />)}
-        </div>
-        <pre className="m-0 p-5 font-mono text-[.8rem] leading-7 text-muted">
-          <span className="text-accent">const</span>{' developer = {\n'}
-          {"  name: 'Mayank Raj',\n"}
-          {"  now: 'Recro',\n"}
-          {"  stack: ['React',\n          'React Native',\n          'TypeScript'],\n"}
-          {"  cares: ['performance',\n          'user experience'],\n"}
-          {'}'}
-        </pre>
-      </motion.div>
+      <Terminal />
       </div>
     </Section>
   )
