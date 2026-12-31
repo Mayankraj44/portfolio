@@ -1,0 +1,20 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+:root { --series: #2a78d6; color-scheme: light; }
+.dark { --series: #3987e5; color-scheme: dark; }
+@layer base {
+  body { @apply bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100; }
+  h1 { @apply text-2xl font-semibold; }
+  h2 { @apply mb-2 text-lg font-semibold; }
+  input:not([type=checkbox]), textarea, select { @apply w-full rounded-md border border-slate-300 bg-white px-2 py-1.5 text-sm dark:border-slate-700 dark:bg-slate-900; }
+  label { @apply block text-sm font-medium; }
+  a { @apply underline-offset-2 hover:underline; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-blue-500; }
+}
+@layer components {
+  .card { @apply rounded-lg border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900; }
+  .btn, .btn-primary, .btn-danger { @apply inline-flex items-center rounded-md border border-slate-300 px-3 py-1.5 text-sm font-medium hover:bg-slate-100 disabled:opacity-50 dark:border-slate-700 dark:hover:bg-slate-800; }
+  .btn-primary { @apply border-blue-700 bg-blue-700 text-white hover:bg-blue-800 dark:border-blue-600 dark:hover:bg-blue-600; }
+  .btn-danger { @apply border-red-700 bg-red-700 text-white hover:bg-red-800 dark:hover:bg-red-600; }
+  .tag { @apply rounded bg-slate-100 px-1.5 py-0.5 text-xs dark:bg-slate-800; }
+}

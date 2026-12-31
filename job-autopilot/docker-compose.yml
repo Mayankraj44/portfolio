@@ -1,0 +1,11 @@
+services:
+  app:
+    build: .
+    env_file: .env
+    environment:
+      ENCRYPTION_KEY: ${ENCRYPTION_KEY:?set ENCRYPTION_KEY in .env (openssl rand -hex 32)}
+      HOST: 0.0.0.0
+      BROWSER_CHANNEL: chromium
+    ports: ["127.0.0.1:3001:3001"]   # never expose this: the app has no login
+    volumes: ["./data:/app/data"]
+    restart: unless-stopped

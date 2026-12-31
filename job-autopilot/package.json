@@ -1,0 +1,31 @@
+{
+  "name": "job-autopilot",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=22.19"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n api,web \"npm run dev -w @ja/api\" \"npm run dev -w @ja/web\"",
+    "demo": "DEMO=1 npm run dev",
+    "build": "npm run build -w @ja/web",
+    "start": "npm run start -w @ja/api",
+    "typecheck": "tsc -p tsconfig.json && tsc -p apps/web/tsconfig.json",
+    "test": "vitest run",
+    "e2e": "tsx --use-system-ca apps/api/src/e2e.ts",
+    "check:sources": "tsx --use-system-ca apps/api/src/live-check.ts",
+    "db:generate": "drizzle-kit generate --dialect sqlite --schema apps/api/src/schema.ts --out apps/api/drizzle",
+    "browsers": "playwright install chromium"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "concurrently": "^10.1.0",
+    "tsx": "^4.23.16",
+    "typescript": "~5.9",
+    "vitest": "^5.1.2"
+  }
+}
